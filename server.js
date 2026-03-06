@@ -2,14 +2,14 @@ require('dotenv').config();
 const express = require('express');
 const multer = require('multer');
 const csv = require('csv-parser');
-const fs = require('fs');
+const { Readable } = require('stream');
 const OpenAI = require('openai');
 const cors = require('cors');
 const axios = require('axios');
 const WooCommerceRestApi = require('@woocommerce/woocommerce-rest-api').default;
 
 const app = express();
-const upload = multer({ dest: 'uploads/' });
+const upload = multer({ storage: multer.memoryStorage() });
 
 app.use(cors());
 app.use(express.json());
@@ -185,14 +185,13 @@ async function createWooCommerceProduct(productData, enhancedContent) {
 // POST endpoint to process CSV
 app.post('/api/generate', upload.single('csv'), async (req, res) => {
   const results = [];
-  const filePath = req.file.path;
   const publishToWooCommerce = req.body.publishToWooCommerce === 'true';
 
   console.log('Processing CSV...');
   console.log('Publish to WooCommerce:', publishToWooCommerce);
 
-  // Read CSV
-  fs.createReadStream(filePath)
+  // Read CSV from memory buffer
+  Readable.from(req.file.buffer)
     .pipe(csv())
     .on('data', (row) => {
       results.push(row);
@@ -259,9 +258,6 @@ app.post('/api/generate', upload.single('csv'), async (req, res) => {
 
         enhanced.push(productResult);
       }
-
-      // Clean up
-      fs.unlinkSync(filePath);
 
       res.json({
         success: true,
