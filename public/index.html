@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI PDP Generator - POC</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #667eea;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .upload-area {
+      border: 3px dashed #667eea;
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      margin: 30px 0;
+      transition: all 0.3s;
+    }
+    .upload-area:hover {
+      background: #f8f9ff;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    .btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    #results {
+      margin-top: 30px;
+    }
+    .product-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+      background: #f9f9f9;
+    }
+    .product-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .section {
+      margin: 15px 0;
+    }
+    .section-label {
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+    .bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+    .bullets li:before {
+      content: "✓ ";
+      color: #667eea;
+      font-weight: bold;
+      margin-right: 5px;
+    }
+    .loading {
+      text-align: center;
+      color: #667eea;
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .example {
+      background: #fffbea;
+      border-left: 4px solid #f59e0b;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .example-title {
+      font-weight: 600;
+      color: #f59e0b;
+      margin-bottom: 8px;
+    }
+    code {
+      background: #f3f3f3;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 AI Product Description Generator</h1>
+    <p class="subtitle">POC - Upload CSV, get AI-enhanced descriptions instantly</p>
+
+    <div class="example">
+      <div class="example-title">📋 CSV Format Required:</div>
+      Your CSV should have these columns:
+      <ul style="margin: 10px 0 10px 20px;">
+        <li><code>title</code> - Product name</li>
+        <li><code>price</code> - Product price</li>
+        <li><code>description</code> - Basic product info</li>
+        <li><code>generate_headline</code> - Y/N to generate headline</li>
+        <li><code>generate_bullets</code> - Y/N to generate bullet points within the description</li>
+        <li><code>generate_description</code> - Y/N to generate description</li>
+        <li><code>generate_meta</code> - Y/N to generate meta description</li>
+        <li><code>headline_inspiration_url</code> - (Optional) URL for headline style inspiration</li>
+        <li><code>bullets_inspiration_url</code> - (Optional) URL for bullet points style inspiration</li>
+        <li><code>description_inspiration_url</code> - (Optional) URL for description style inspiration</li>
+        <li><code>meta_inspiration_url</code> - (Optional) URL for meta description style inspiration</li>
+      </ul>
+      <p style="margin-top: 10px; color: #92400e; font-size: 14px;">
+        ⚠️ The first data row in the template is an example and will be skipped automatically. Delete it or replace it with your own products.
+      </p>
+      <button class="btn" onclick="downloadTemplate()" style="margin-top: 15px; font-size: 14px; padding: 10px 20px;">
+        📥 Download CSV Template
+      </button>
+    </div>
+
+    <div class="upload-area" id="uploadArea">
+      <p style="font-size: 48px; margin-bottom: 10px;">📁</p>
+      <p style="font-size: 18px; margin-bottom: 15px;">Drop CSV file here or click to upload</p>
+      <input type="file" id="fileInput" accept=".csv">
+      <button class="btn" onclick="document.getElementById('fileInput').click()">
+        Choose File
+      </button>
+      <p id="fileName" style="margin-top: 15px; color: #666;"></p>
+    </div>
+
+    <div style="margin: 20px 0; padding: 15px; background: #f9f9f9; border-radius: 8px;">
+      <label style="display: flex; align-items: center; cursor: pointer; font-size: 16px;">
+        <input type="checkbox" id="publishToWooCommerce" style="width: 20px; height: 20px; margin-right: 10px; cursor: pointer;">
+        <span>
+          <strong>Publish directly to WooCommerce Store</strong>
+          <br>
+          <small style="color: #666;">Requires WooCommerce API credentials in .env file</small>
+        </span>
+      </label>
+    </div>
+
+    <button class="btn" id="generateBtn" style="width: 100%; font-size: 18px;" onclick="generateDescriptions()" disabled>
+      Generate AI Descriptions
+    </button>
+
+    <div id="loading" class="loading" style="display: none;">
+      <div class="spinner"></div>
+      <p id="loadingText">Generating AI descriptions... This may take a minute.</p>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    let selectedFile = null;
+
+    // Download CSV template
+    function downloadTemplate() {
+      window.location.href = 'http://localhost:3000/api/download-template';
+    }
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      selectedFile = e.target.files[0];
+      if (selectedFile) {
+        document.getElementById('fileName').textContent = `Selected: ${selectedFile.name}`;
+        document.getElementById('generateBtn').disabled = false;
+      }
+    });
+
+    async function generateDescriptions() {
+      if (!selectedFile) return;
+
+      const formData = new FormData();
+      formData.append('csv', selectedFile);
+      const publishToWooCommerce = document.getElementById('publishToWooCommerce').checked;
+      formData.append('publishToWooCommerce', publishToWooCommerce);
+
+      console.log('Publishing to WooCommerce:', publishToWooCommerce);
+
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('loadingText').textContent = publishToWooCommerce
+        ? 'Generating AI descriptions and publishing to WooCommerce... This may take a minute.'
+        : 'Generating AI descriptions... This may take a minute.';
+      document.getElementById('results').innerHTML = '';
+      document.getElementById('generateBtn').disabled = true;
+
+      try {
+        const response = await fetch('http://localhost:3000/api/generate', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+
+        document.getElementById('loading').style.display = 'none';
+        displayResults(data.products, data.publishedToWooCommerce);
+      } catch (error) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('results').innerHTML = `
+          <div style="background: #fee; border: 1px solid #f00; padding: 20px; border-radius: 8px;">
+            <strong>Error:</strong> ${error.message}
+          </div>
+        `;
+      }
+
+      document.getElementById('generateBtn').disabled = false;
+    }
+
+    function displayResults(products, publishedToWooCommerce) {
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '<h2 style="margin-bottom: 20px;">✨ Generated Descriptions</h2>';
+
+      products.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+
+        let wooStatus = '';
+        if (publishedToWooCommerce) {
+          if (product.wooCommerceProduct) {
+            const productId = product.wooCommerceProduct.id;
+            const adminUrl = 'http://ai-pdp-test.local/wp-admin/post.php?post=' + productId + '&action=edit';
+            const shopUrl = product.wooCommerceProduct.permalink || 'http://ai-pdp-test.local/?p=' + productId;
+
+            wooStatus = `
+              <div style="background: #e6ffe6; border: 1px solid #00aa00; padding: 12px; border-radius: 6px; margin-bottom: 15px;">
+                <strong style="color: #00aa00;">✓ Published to WooCommerce Store</strong>
+                <div style="font-size: 13px; margin-top: 8px;">
+                  <div style="margin-bottom: 5px;">Product ID: ${productId}</div>
+                  <div style="display: flex; gap: 10px; margin-top: 8px;">
+                    <a href="${adminUrl}" target="_blank" style="color: #00aa00; text-decoration: underline; font-weight: 600;">
+                      📝 Edit in WP Admin
+                    </a>
+                    <span style="color: #ccc;">|</span>
+                    <a href="${shopUrl}" target="_blank" style="color: #00aa00; text-decoration: underline; font-weight: 600;">
+                      🛍️ View on Store
+                    </a>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (product.wooCommerceError) {
+            wooStatus = `
+              <div style="background: #ffe6e6; border: 1px solid #aa0000; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+                <strong style="color: #aa0000;">✗ Failed to Publish</strong>
+                <div style="font-size: 13px; color: #555; margin-top: 5px;">
+                  ${product.wooCommerceError}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        card.innerHTML = `
+          <div class="product-title">${product.original.title}</div>
+          <div style="color: #666; margin-bottom: 15px;">Price: $${product.original.price}</div>
+
+          ${wooStatus}
+
+          <div class="section">
+            <div class="section-label">✍️ AI Headline:</div>
+            <div>${product.enhanced.headline}</div>
+          </div>
+
+          <div class="section">
+            <div class="section-label">📌 Key Features:</div>
+            <ul class="bullets">
+              ${product.enhanced.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="section-label">📝 Description:</div>
+            <div>${product.enhanced.description}</div>
+          </div>
+
+          <div class="section">
+            <div class="section-label">🔍 SEO Meta:</div>
+            <div style="color: #666; font-size: 14px;">${product.enhanced.metaDescription}</div>
+          </div>
+        `;
+        resultsDiv.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

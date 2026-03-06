@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit secrets)
+.env
+
+# Uploaded files (ephemeral, not part of source)
+uploads/*
+!uploads/.gitkeep
+
+# macOS
+.DS_Store
+
+# Build artifacts
+*.zip

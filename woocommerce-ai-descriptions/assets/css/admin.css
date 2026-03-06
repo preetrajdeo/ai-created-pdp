@@ -1,0 +1,442 @@
+/**
+ * WooCommerce AI Descriptions - Admin Styles
+ *
+ * Clean, professional WordPress admin styling
+ */
+
+/* Main container */
+.wc-ai-description-generator {
+    padding: 0;
+}
+
+/* Form sections */
+.wc-ai-form-section {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.wc-ai-form-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wc-ai-form-section h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.wc-ai-form-section p.description {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #646970;
+}
+
+/* Textarea and inputs */
+.wc-ai-form-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #1d2327;
+}
+
+.wc-ai-form-section textarea,
+.wc-ai-form-section input[type="url"] {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background-color: #fff;
+    transition: border-color 0.15s ease-in-out;
+}
+
+.wc-ai-form-section textarea:focus,
+.wc-ai-form-section input[type="url"]:focus {
+    border-color: #2271b1;
+    outline: none;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.wc-ai-form-section textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* URL inputs */
+.wc-ai-url-inputs {
+    display: grid;
+    gap: 15px;
+}
+
+.wc-ai-url-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.wc-ai-url-field label {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+/* Checkboxes */
+.wc-ai-checkboxes {
+    display: grid;
+    gap: 12px;
+}
+
+.wc-ai-checkboxes label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    margin: 0;
+    cursor: pointer;
+}
+
+.wc-ai-checkboxes input[type="checkbox"] {
+    margin: 0 8px 0 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.wc-ai-checkboxes input[type="checkbox"]:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+/* Generate button */
+#wc_ai_generate_button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 40px;
+}
+
+#wc_ai_generate_button .spinner {
+    float: none;
+    margin: 0;
+    display: none;
+}
+
+#wc_ai_generate_button.loading .spinner {
+    display: inline-block;
+}
+
+#wc_ai_generate_button:hover:not(.disabled) {
+    background-color: #135e96;
+    border-color: #135e96;
+}
+
+#wc_ai_generate_button.disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Message notices */
+.wc-ai-message {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 4px;
+    border-left: 4px solid;
+}
+
+.wc-ai-message.notice-success {
+    background-color: #edfaef;
+    border-left-color: #00a32a;
+}
+
+.wc-ai-message.notice-error {
+    background-color: #fcf0f1;
+    border-left-color: #d63638;
+}
+
+.wc-ai-message p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wc-ai-message.notice-success p {
+    color: #00551a;
+}
+
+.wc-ai-message.notice-error p {
+    color: #842029;
+}
+
+/* Loading spinner animation */
+@keyframes wcai-spinner {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner.is-active {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: wcai-spinner 0.6s linear infinite;
+}
+
+/* Responsive design */
+@media screen and (min-width: 768px) {
+    .wc-ai-url-inputs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wc-ai-checkboxes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* WordPress color scheme compatibility */
+.admin-color-light .wc-ai-form-section textarea:focus,
+.admin-color-light .wc-ai-form-section input[type="url"]:focus {
+    border-color: #04a4cc;
+    box-shadow: 0 0 0 1px #04a4cc;
+}
+
+.admin-color-blue .wc-ai-form-section textarea:focus,
+.admin-color-blue .wc-ai-form-section input[type="url"]:focus {
+    border-color: #096484;
+    box-shadow: 0 0 0 1px #096484;
+}
+
+.admin-color-coffee .wc-ai-form-section textarea:focus,
+.admin-color-coffee .wc-ai-form-section input[type="url"]:focus {
+    border-color: #c7a589;
+    box-shadow: 0 0 0 1px #c7a589;
+}
+
+.admin-color-ectoplasm .wc-ai-form-section textarea:focus,
+.admin-color-ectoplasm .wc-ai-form-section input[type="url"]:focus {
+    border-color: #a3b745;
+    box-shadow: 0 0 0 1px #a3b745;
+}
+
+.admin-color-midnight .wc-ai-form-section textarea:focus,
+.admin-color-midnight .wc-ai-form-section input[type="url"]:focus {
+    border-color: #e14d43;
+    box-shadow: 0 0 0 1px #e14d43;
+}
+
+.admin-color-ocean .wc-ai-form-section textarea:focus,
+.admin-color-ocean .wc-ai-form-section input[type="url"]:focus {
+    border-color: #9ebaa0;
+    box-shadow: 0 0 0 1px #9ebaa0;
+}
+
+.admin-color-sunrise .wc-ai-form-section textarea:focus,
+.admin-color-sunrise .wc-ai-form-section input[type="url"]:focus {
+    border-color: #dd823b;
+    box-shadow: 0 0 0 1px #dd823b;
+}
+
+/* Meta box title icon */
+#wc_ai_description_generator .postbox-header h2::before {
+    content: "\f323";
+    font-family: dashicons;
+    margin-right: 8px;
+    color: #2271b1;
+}
+
+/* Hover states for better UX */
+.wc-ai-url-field input[type="url"]:hover:not(:focus) {
+    border-color: #6c7781;
+}
+
+.wc-ai-form-section textarea:hover:not(:focus) {
+    border-color: #6c7781;
+}
+
+/* Accessibility improvements */
+.wc-ai-checkboxes label:focus-within {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Print styles */
+@media print {
+    .wc-ai-description-generator {
+        display: none;
+    }
+}
+
+/* RTL support */
+[dir="rtl"] .wc-ai-checkboxes input[type="checkbox"] {
+    margin: 0 0 0 8px;
+}
+
+[dir="rtl"] #wc_ai_description_generator .postbox-header h2::before {
+    margin-right: 0;
+    margin-left: 8px;
+}
+
+/* Preview and Feedback Section */
+.wc-ai-preview-box {
+    background: #f9f9f9;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.wc-ai-preview-box h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2271b1;
+}
+
+.wc-ai-preview-box .preview-headline {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 15px;
+}
+
+.wc-ai-preview-box .preview-bullets {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.wc-ai-preview-box .preview-bullets li {
+    margin-bottom: 6px;
+    color: #1d2327;
+    line-height: 1.5;
+}
+
+.wc-ai-preview-box .preview-description {
+    color: #1d2327;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.wc-ai-preview-box .preview-meta {
+    color: #646970;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #dcdcde;
+}
+
+.wc-ai-preview-box .preview-section {
+    margin-bottom: 20px;
+}
+
+.wc-ai-preview-box .preview-section:last-child {
+    margin-bottom: 0;
+}
+
+/* Feedback section */
+.wc-ai-feedback-section {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 20px;
+}
+
+.wc-ai-feedback-section textarea {
+    min-height: 80px;
+}
+
+/* Action buttons */
+.wc-ai-action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wc-ai-action-buttons button {
+    flex-shrink: 0;
+}
+
+#wc_ai_apply_button {
+    background: #00a32a;
+    border-color: #00a32a;
+    color: white;
+}
+
+#wc_ai_apply_button:hover:not(.disabled) {
+    background: #008a20;
+    border-color: #008a20;
+}
+
+#wc_ai_refine_button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#wc_ai_refine_button .spinner {
+    float: none;
+    margin: 0;
+    display: none;
+}
+
+#wc_ai_refine_button.loading .spinner {
+    display: inline-block;
+}
+
+/* Dark mode support (WordPress 5.7+) */
+@media (prefers-color-scheme: dark) {
+    .admin-color-modern .wc-ai-form-section h3,
+    .admin-color-modern .wc-ai-form-section label {
+        color: #f0f0f1;
+    }
+
+    .admin-color-modern .wc-ai-form-section p.description {
+        color: #a7aaad;
+    }
+
+    .admin-color-modern .wc-ai-form-section textarea,
+    .admin-color-modern .wc-ai-form-section input[type="url"] {
+        background-color: #1d2327;
+        border-color: #50575e;
+        color: #f0f0f1;
+    }
+
+    .admin-color-modern .wc-ai-form-section textarea:focus,
+    .admin-color-modern .wc-ai-form-section input[type="url"]:focus {
+        border-color: #72aee6;
+        box-shadow: 0 0 0 1px #72aee6;
+    }
+
+    .admin-color-modern .wc-ai-preview-box {
+        background: #2c3338;
+        border-color: #50575e;
+    }
+
+    .admin-color-modern .wc-ai-preview-box h4 {
+        color: #72aee6;
+    }
+
+    .admin-color-modern .wc-ai-preview-box .preview-headline,
+    .admin-color-modern .wc-ai-preview-box .preview-description,
+    .admin-color-modern .wc-ai-preview-box .preview-bullets li {
+        color: #f0f0f1;
+    }
+
+    .admin-color-modern .wc-ai-preview-box .preview-meta {
+        color: #a7aaad;
+        border-top-color: #50575e;
+    }
+}
